@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lithincruzz</title>
+    <style>
+        /* Fade in animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bounce animation */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Gradient animation */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Main heading style */
+        h1 {
+            animation: fadeInDown 0.8s ease-out;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Welcome heading - Blue gradient */
+        .heading-welcome {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease-out, bounce 2s infinite;
+            font-size: 2.5em;
+        }
+
+        /* Name heading - Purple to pink */
+        .heading-name {
+            background: linear-gradient(90deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease-out 0.2s backwards, gradientShift 3s ease infinite;
+            font-size: 2.2em;
+        }
+
+        /* Skills heading - Green accent */
+        .heading-skills {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease-out 0.4s backwards, bounce 2.5s infinite;
+            font-size: 2.2em;
+        }
+
+        /* Contact heading - Cyan/teal */
+        .heading-contact {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease-out 0.6s backwards;
+            font-size: 2.2em;
+        }
+
+        /* Body background styles */
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: backgroundShift 15s ease infinite;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Background animation */
+        @keyframes backgroundShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Decorative circles background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0) 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Main container for content */
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Flying airplane animations */
+        @keyframes flyLeft {
+            from {
+                left: -100px;
+                opacity: 0;
+            }
+            to {
+                left: 100%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes flyRight {
+            from {
+                right: 100%;
+                opacity: 0;
+            }
+            to {
+                right: -100px;
+                opacity: 1;
+            }
+        }
+
+        /* Airplane styling */
+        .airplane {
+            position: fixed;
+            font-size: 3em;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .airplane-1 {
+            animation: flyLeft 8s linear infinite;
+            top: 15%;
+            opacity: 0.6;
+        }
+
+        .airplane-2 {
+            animation: flyRight 10s linear infinite 2s;
+            top: 35%;
+            opacity: 0.5;
+        }
+
+        .airplane-3 {
+            animation: flyLeft 12s linear infinite 4s;
+            top: 55%;
+            opacity: 0.6;
+        }
+
+        .airplane-4 {
+            animation: flyRight 9s linear infinite 1s;
+            top: 75%;
+            opacity: 0.5;
+        }
+
+        /* Decorative airplane icons in corners */
+        .airplane-corner {
+            position: fixed;
+            font-size: 5em;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .airplane-top-left {
+            top: 20px;
+            left: 20px;
+            transform: rotate(-30deg);
+        }
+
+        .airplane-top-right {
+            top: 20px;
+            right: 20px;
+            transform: rotate(150deg);
+        }
+
+        .airplane-bottom-left {
+            bottom: 20px;
+            left: 20px;
+            transform: rotate(-150deg);
+        }
+
+        .airplane-bottom-right {
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(30deg);
+        }
+
+        /* Image animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(240, 147, 251, 0.6), 0 0 60px rgba(79, 172, 254, 0.4);
+            }
+        }
+
+        @keyframes subtle-rotate {
+            0%, 100% {
+                transform: translateY(0px) rotateZ(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotateZ(2deg);
+            }
+        }
+
+        .profile-image {
+            animation: float 3s ease-in-out infinite, glowPulse 2.5s ease-in-out infinite;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Button animations */
+        @keyframes buttonPulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 8px 25px rgba(240, 147, 251, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        button {
+            animation: buttonPulse 2s ease-in-out infinite;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Color burst confetti animation */
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: burst 3s ease-out forwards;
+        }
+        
+        /* Projects overlay (modal) */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.6);
+            z-index: 10;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        .overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .overlay-content {
+            background: #ffffff;
+            padding: 28px 36px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 520px;
+            width: 90%;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+            transform: translateY(-10px);
+            animation: popIn 360ms ease forwards;
+        }
+
+        @keyframes popIn {
+            from { transform: translateY(-30px) scale(0.95); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .overlay h2 {
+            margin: 0 0 8px 0;
+            color: #222;
+        }
+
+        .overlay p {
+            margin: 0 0 18px 0;
+            color: #555;
+        }
+
+        .overlay .close-btn {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Animated image inside overlay */
+        .overlay-graphic {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .overlay-graphic svg {
+            width: 150px;
+            height: 150px;
+            display: block;
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .overlay-graphic .wing {
+            transform-origin: 50% 50%;
+            animation: wingFlap 1.2s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        @keyframes wingFlap {
+            0% { transform: rotate(-2deg); }
+            50% { transform: rotate(6deg); }
+            100% { transform: rotate(-2deg); }
+        }
+    </style>
+</head>
+<body>
+<!-- Flying airplanes decoration -->
+<div class="airplane airplane-1">✈️</div>
+<div class="airplane airplane-2">✈️</div>
+<div class="airplane airplane-3">✈️</div>
+<div class="airplane airplane-4">✈️</div>
+
+<!-- Corner airplane decorations -->
+<div class="airplane-corner airplane-top-left">✈️</div>
+<div class="airplane-corner airplane-top-right">✈️</div>
+<div class="airplane-corner airplane-bottom-left">✈️</div>
+<div class="airplane-corner airplane-bottom-right">✈️</div>
+
+<div class="container">
+    <h1 class="heading-welcome" style="text-align:center;">welcome to my portfolio</h1>
+    <div style="text-align: center;">
+    <a href="#about"><button style="padding: 12px 24px; font-size: 16px; margin: 5px;">about</button></a>
+    <a href="#skills"><button style="padding: 12px 24px; font-size: 16px; margin: 5px;">skills</button></a>
+    <a href="#projects"><button style="padding: 12px 24px; font-size: 16px; margin: 5px;">projects</button></a>
+    <a href="#contact"><button style="padding: 12px 24px; font-size: 16px; margin: 5px;">contact me</button></a>
+    </div>
+    <h1 class="heading-name" style="text-align: center;" id="about">Palem Lithin</h1>
+        <img src="images/lithin.jpeg" alt="profile image" width="300" height="400" class="profile-image" style="display:block;margin:0 auto;">
+
+    <p style="text-align: center;">Hi, my name is <b>Palem Lithin</b><br>an aspirant of <b>Aero-Nautical Engineer</b></p>
+  <P style="text-align: center;">still pursing engineering in <em>MVJ College of engineering</em>located at banglore</P>
+ <p style="text-align: center;">completed my schooling&secondayr educatiion in central government vidyalaya(cbse)</p>
+ <p style="text-align: center;">actively participating in academics and sports</p>
+
+
+    <h1 class="heading-skills" style="text-align: center;" id="skills">my skills</h1>
+    <ol style="text-align: center; display: inline-block; margin-left: 50%; transform: translateX(-50%);">
+        <li>srtong basics in python programming</li>
+        <li>data analysis using sql</li>
+        <li>quick lab books&math works</li>
+        <li>able to create website using html</li>
+    </ol>
+
+    <h1 class="heading-contact" style="text-align: center;" id="contact">contact me</h1>
+    <forms>
+        <label for="name">name:</label>
+    <input type="text">
+    <labels for="enter mail:">email</labels>
+    <input type="email">
+
+
+
+    </forms>
+</div>
+
+<!-- Projects overlay -->
+<div id="projects-overlay" class="overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="overlay-content">
+        <div class="overlay-graphic" aria-hidden="true">
+            <!-- Cute airplane SVG, animated -->
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="cute plane">
+                <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                        <stop offset="0%" stop-color="#67A9FF" />
+                        <stop offset="100%" stop-color="#8E6BE3" />
+                    </linearGradient>
+                </defs>
+                <g transform="translate(10,10) scale(0.8)">
+                    <ellipse cx="50" cy="60" rx="38" ry="20" fill="#FFF8EA" />
+                    <path d="M12 58 C30 46, 70 46, 88 58 L76 52 C70 48, 30 48, 24 52 Z" fill="url(#g1)" />
+                    <rect x="54" y="40" width="30" height="12" rx="6" ry="6" fill="#fff" stroke="#e0e6f9" />
+                    <circle cx="26" cy="62" r="3.6" fill="#444" opacity="0.9" />
+                    <circle cx="88" cy="62" r="3.6" fill="#444" opacity="0.9" />
+                    <g class="wing" transform="translate(40,36)">
+                        <path d="M0 0 L24 -12 L44 -6 L18 4 Z" fill="#8E6BE3" opacity="0.95" />
+                    </g>
+                    <g transform="translate(62,28)">
+                        <circle cx="8" cy="8" r="6" fill="#FFEAC8" stroke="#FFD6A5" />
+                        <circle cx="6" cy="6" r="1.6" fill="#333" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+        <h2>Oops — no projects yet</h2>
+        <p>I'm still building this section. Check back soon!</p>
+        <button class="close-btn" id="close-projects">Close</button>
+    </div>
+</div>
+
+<script>
+    // Color burst effect for about button
+    const aboutButton = document.querySelector('a[href="#about"] button');
+    const aboutSection = document.getElementById('about');
+    let confettiTriggered = false;
+    
+    function createFullPageColorBurst() {
+        const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E2', '#F8B88B', '#52C8A9'];
+        
+        // Create confetti particles all across the page
+        for (let i = 0; i < 80; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            
+            // Random position across the viewport
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 1.5 + Math.random() * 3; // Reduced velocity for slower movement
+            
+            // Slower horizontal spread, strong downward fall
+            const tx = Math.cos(angle) * velocity * 40;
+            const ty = Math.sin(angle) * velocity * 40 + Math.random() * 300; // Strong downward component
+            
+            confetti.style.left = x + 'px';
+            confetti.style.top = y + 'px';
+            confetti.style.width = (8 + Math.random() * 15) + 'px';
+            confetti.style.height = (8 + Math.random() * 15) + 'px';
+            confetti.style.backgroundColor = color;
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+            confetti.style.setProperty('--tx', tx + 'px');
+            confetti.style.setProperty('--ty', ty + 'px');
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    }
+    
+    // Trigger confetti when about section comes into view
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !confettiTriggered) {
+                confettiTriggered = true;
+                createFullPageColorBurst();
+            }
+        });
+    }, { threshold: 0.3 });
+    
+    observer.observe(aboutSection);
+    
+    // Also trigger on button click
+    aboutButton.addEventListener('click', () => {
+        if (!confettiTriggered) {
+            confettiTriggered = true;
+            setTimeout(createFullPageColorBurst, 500);
+        }
+    });
+
+    // Projects overlay behavior
+    const projectsButton = document.querySelector('a[href="#projects"] button');
+    const projectsOverlay = document.getElementById('projects-overlay');
+    const closeProjectsBtn = document.getElementById('close-projects');
+
+    function showProjectsOverlay(e) {
+        if (e) e.preventDefault();
+        projectsOverlay.classList.add('show');
+        projectsOverlay.setAttribute('aria-hidden', 'false');
+        // trap focus on close button for simple accessibility
+        closeProjectsBtn.focus();
+    }
+
+    function hideProjectsOverlay() {
+        projectsOverlay.classList.remove('show');
+        projectsOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    projectsButton.addEventListener('click', showProjectsOverlay);
+    closeProjectsBtn.addEventListener('click', hideProjectsOverlay);
+
+    // Close when clicking outside the content
+    projectsOverlay.addEventListener('click', (ev) => {
+        if (ev.target === projectsOverlay) hideProjectsOverlay();
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && projectsOverlay.classList.contains('show')) {
+            hideProjectsOverlay();
+        }
+    });
+</script>
+</body>
+</html>
